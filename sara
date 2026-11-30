@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorpresa Kawaii para Sarita 🎀</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tone.js para efectos de sonido kawaii sin URLs externas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --hk-pink: #ff85b3;
+      --hk-pink-light: #ffe4ef;
+      --hk-cream: #fffaf2;
+      --hk-blue: #bae6fd;
+      --hk-yellow: #fef08a;
+      --hk-red: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #ffeaf2;
+      background-image:
+        radial-gradient(#ffb3d1 2.2px, transparent 2.2px),
+        radial-gradient(#bae6fd 2.2px, #fff5f9 2.2px);
+      background-size: 44px 44px;
+      background-position: 0 0, 22px 22px;
+      color: #5c3a4d;
+      min-height: 100dvh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-cute {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    /* Marco principal estilo tarjeta Sanrio / Kawaii */
+    .kawaii-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 4px solid #ff9ec4;
+      box-shadow: 0 12px 0 #ffc2da, 0 18px 35px rgba(236, 72, 153, 0.18);
+    }
+
+    .sticker {
+      filter: drop-shadow(0 4px 5px rgba(219, 39, 119, 0.22));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sticker:hover {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-15vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .animate-bounce-soft { animation: bounceSoft 2.2s ease-in-out infinite; }
+    .animate-shake { animation: shake 0.4s ease-in-out; }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .vinyl-spinning { animation: spinVinyl 4.5s linear infinite; }
+    .vinyl-paused { animation-play-state: paused; }
+
+    /* Botones Kawaii */
+    .btn-hk-pink {
+      background: linear-gradient(180deg, #ff9ec4 0%, #ff66a3 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 5px 0 #d6337c, 0 8px 15px rgba(214, 51, 124, 0.25);
+      color: white;
+      transition: all 0.12s ease;
+    }
+
+    .btn-hk-pink:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #d6337c;
+    }
+
+    .btn-hk-blue {
+      background: linear-gradient(180deg, #93c5fd 0%, #60a5fa 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 5px 0 #2563eb, 0 8px 15px rgba(37, 99, 235, 0.2);
+      color: white;
+      transition: all 0.12s ease;
+    }
+
+    .btn-hk-blue:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #2563eb;
+    }
+
+    /* Teclado numérico */
+    .keypad-btn {
+      background: #fff9fb;
+      border: 2.5px solid #ffb3d1;
+      box-shadow: 0 4px 0 #ff85b3;
+      color: #9d174d;
+      font-family: 'Fredoka', sans-serif;
+      transition: all 0.1s ease;
+    }
+
+    .keypad-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #ff85b3;
+      background: #ffe4ef;
+    }
+
+    /* Sopa de letras 11x11 */
+    .word-grid {
+      touch-action: none;
+    }
+
+    .grid-cell {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border-radius: 8px;
+      background: #fff7fa;
+      border: 1.5px solid #ffcce0;
+      color: #831843;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .grid-cell.selecting {
+      background: #ff4d94 !important;
+      border-color: #be185d !important;
+      color: #ffffff !important;
+      transform: scale(1.1);
+      z-index: 10;
+    }
+
+    .grid-cell.found-0 { background: #fbcfe8; border-color: #f472b6; color: #9d174d; }
+    .grid-cell.found-1 { background: #bae6fd; border-color: #38bdf8; color: #075985; }
+    .grid-cell.found-2 { background: #fef08a; border-color: #facc15; color: #854d0e; }
+    .grid-cell.found-3 { background: #e9d5ff; border-color: #c084fc; color: #6b21a8; }
+    .grid-cell.found-4 { background: #bbf7d0; border-color: #4ade80; color: #166534; }
+
+    /* Rompecabezas 3x3 */
+    .puzzle-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 8px rgba(157, 23, 77, 0.18);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      background-repeat: no-repeat;
+    }
+
+    .puzzle-tile:active {
+      transform: scale(0.95);
+    }
+
+    /* Cartas / Cupones Flip 3D */
+    .coupon-card {
+      perspective: 1000px;
+      cursor: pointer;
+      min-height: 11.5rem;
+    }
+
+    .coupon-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 11.5rem;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .coupon-card.flipped .coupon-inner {
+      transform: rotateY(180deg);
+    }
+
+    .coupon-front, .coupon-back {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem;
+      text-align: center;
+    }
+
+    .coupon-front {
+      transform: rotateY(0deg);
+      z-index: 2;
+    }
+
+    /* Muescas laterales estilo boleto/cupón VIP */
+    .coupon-front::before, .coupon-front::after,
+    .coupon-back::before, .coupon-back::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background-color: #fff6fa;
+      transform: translateY(-50%);
+      z-index: 5;
+    }
+    .coupon-front::before, .coupon-back::before { left: -9px; border-right: 2px solid #f472b6; }
+    .coupon-front::after, .coupon-back::after { right: -9px; border-left: 2px solid #f472b6; }
+
+    .coupon-back {
+      transform: rotateY(180deg);
+      z-index: 1;
+    }
+
+    .coupon-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .coupon-card.flipped .coupon-inner {
+      transform: rotateY(180deg);
+    }
+
+    .coupon-front, .coupon-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Muescas laterales estilo boleto/cupón VIP */
+    .coupon-front::before, .coupon-front::after,
+    .coupon-back::before, .coupon-back::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background-color: #fff6fa;
+      transform: translateY(-50%);
+      z-index: 5;
+    }
+    .coupon-front::before, .coupon-back::before { left: -9px; border-right: 2px solid #f472b6; }
+    .coupon-front::after, .coupon-back::after { right: -9px; border-left: 2px solid #f472b6; }
+
+    .coupon-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Papel de carta */
+    .letter-paper {
+      background-color: #fffdf9;
+      background-image: linear-gradient(#ffe4ef 1.5px, transparent 1.5px);
+      background-size: 100% 2rem;
+      line-height: 2rem;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -10%;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall 3.2s linear forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-5 relative">
+
+  <!-- Decoraciones flotantes Sanrio / Kawaii en el fondo -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-80" aria-hidden="true">
+    <span class="absolute top-6 left-5 text-2xl animate-float">🎀</span>
+    <span class="absolute top-12 right-6 text-2xl animate-bounce-soft">🍓</span>
+    <span class="absolute bottom-10 left-6 text-2xl animate-bounce-soft">🐱</span>
+    <span class="absolute bottom-12 right-6 text-2xl animate-float">✨</span>
+    <span class="absolute top-1/2 left-3 text-xl opacity-65">☁️</span>
+    <span class="absolute top-1/3 right-4 text-xl opacity-65">💖</span>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="w-full max-w-xl z-10 my-auto">
+
+    <!-- =========================================================
+         PANTALLA 1: BLOQUEO KAWAII HELLO KITTY (CLAVE 1705)
+         ========================================================= -->
+    <section id="screen-lock" class="kawaii-card rounded-[2.2rem] p-5 sm:p-8 text-center animate-pop relative">
+      <!-- Sticker Hello Kitty en la esquina superior -->
+      <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto -mt-2 mb-1 sticker animate-float" id="svg-kitty-main"></div>
+
+      <span class="inline-block bg-pink-100 border-2 border-pink-300 text-pink-700 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+        🎀 Hello Kitty & Friends • Para Sarita 🎀
+      </span>
+
+      <h1 class="font-cute text-2xl sm:text-3xl font-bold text-pink-900 mb-2">
+        Ingresa la clave secreta 🔐
+      </h1>
+
+      <!-- 4 Cajas indicadoras -->
+      <div id="passcode-dots" class="flex justify-center gap-3 my-3">
+        <div class="dot-box w-12 h-13 rounded-2xl bg-pink-50 border-2 border-pink-300 flex items-center justify-center text-xl font-cute font-bold text-pink-700 shadow-inner"></div>
+        <div class="dot-box w-12 h-13 rounded-2xl bg-pink-50 border-2 border-pink-300 flex items-center justify-center text-xl font-cute font-bold text-pink-700 shadow-inner"></div>
+        <div class="dot-box w-12 h-13 rounded-2xl bg-pink-50 border-2 border-pink-300 flex items-center justify-center text-xl font-cute font-bold text-pink-700 shadow-inner"></div>
+        <div class="dot-box w-12 h-13 rounded-2xl bg-pink-50 border-2 border-pink-300 flex items-center justify-center text-xl font-cute font-bold text-pink-700 shadow-inner"></div>
+      </div>
+
+      <!-- Tarjeta tipo Acertijo / Enigma para pensar -->
+      <div id="riddle-box" class="bg-gradient-to-br from-pink-50 via-rose-50 to-amber-50 border-2 border-dashed border-pink-300 rounded-2xl p-3.5 mb-4 max-w-sm mx-auto text-left shadow-inner">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider bg-pink-200 text-pink-900 px-2.5 py-0.5 rounded-full">
+            🕵️‍♀️ Misión Secreta de Hello Kitty
+          </span>
+          <span id="riddle-attempt-badge" class="text-[10px] font-bold text-pink-500">Pista 1 / 3</span>
+        </div>
+        <p id="passcode-msg" class="text-xs font-bold text-pink-900 leading-relaxed mb-2">
+          "Ni tu cumpleaños ni el mío caben en una vela... pero si le quitas el '20' al año en que llegamos al mundo y juntas las dos mitades en orden, Hello Kitty te abre la puerta." 🎀🔐
+        </p>
+        <div class="flex justify-end">
+          <button type="button" onclick="nextRiddleHint()"
+            class="bg-white hover:bg-pink-100 text-pink-700 border border-pink-300 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-xs cursor-pointer transition">
+            💡 Ver siguiente pista
+          </button>
+        </div>
+      </div>
+
+      <!-- Teclado numérico para ingresar 0806 -->
+      <div class="grid grid-cols-3 gap-2.5 w-full max-w-[260px] mx-auto mb-2">
+        <button onclick="pressDigit('1')" class="keypad-btn h-12 rounded-2xl text-xl font-bold cursor-pointer">1</button>
+        <button onclick="pressDigit('2')" class="keypad-btn h-12 rounded-2xl text-xl font-bold cursor-pointer">2</button>
+        <button onclick="pressDigit('3')" class="keypad-btn h-12 rounded-2xl text-xl font-bold cursor-pointer">3</button>
+        <button onclick="pressDigit('4')" class="keypad-btn h-12 rounded-2xl text-xl font-bold cursor-pointer">4</button>
+        <button onclick="pressDigit('5')" class="keypad-btn h-12 rounded-2xl text-xl font-bold cursor-pointer">5</button>
+        <button onclick="pressDigit('6')" class="keypad-btn h-12 rounded-2xl text-xl font-bold cursor-pointer">6</button>
+        <button onclick="pressDigit('7')" class="keypad-btn h-12 rounded-2xl text-xl font-bold cursor-pointer">7</button>
+        <button onclick="pressDigit('8')" class="keypad-btn h-12 rounded-2xl text-xl font-bold cursor-pointer">8</button>
+        <button onclick="pressDigit('9')" class="keypad-btn h-12 rounded-2xl text-xl font-bold cursor-pointer">9</button>
+
+        <button onclick="clearDigit()" aria-label="Borrar"
+          class="keypad-btn h-12 rounded-2xl text-lg font-bold !bg-rose-50 !border-rose-300 !text-rose-600 cursor-pointer">
+          ⌫
+        </button>
+        <button onclick="pressDigit('0')" class="keypad-btn h-12 rounded-2xl text-xl font-bold cursor-pointer">0</button>
+        <button onclick="checkPasscode()" aria-label="Entrar"
+          class="keypad-btn h-12 rounded-2xl text-lg font-bold !bg-pink-500 !border-pink-300 !text-white !shadow-[0_4px_0_#be185d] cursor-pointer">
+          ✓
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: MENÚ DE CAPÍTULOS / RETOS KAWAII
+         ========================================================= -->
+    <section id="screen-hub" class="hidden kawaii-card rounded-[2.2rem] p-5 sm:p-7 text-center animate-pop relative">
+      <!-- Encabezado con Kitty y barra de progreso -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="bg-pink-100 border border-pink-300 text-pink-800 text-xs font-extrabold px-3 py-1 rounded-full">
+          🎀 Mundo Sanrio
+        </span>
+        <span id="hub-stars-badge" class="bg-amber-100 border border-amber-300 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">
+          ⭐ 0 / 3 completados
+        </span>
+      </div>
+
+      <h2 class="font-cute text-2xl sm:text-3xl font-bold text-pink-900 mb-1">
+        ¡Hola Sarita, mi papoi! 🐱💖
+      </h2>
+      <p class="text-xs sm:text-sm text-gray-600 font-bold mb-4">
+        Completa estos 3 mini retos con Hello Kitty & Friends para abrir tu sorpresa
+      </p>
+
+      <!-- Tarjeta limpia con foto de ustedes + opción para descargar HTML listo para GitHub -->
+      <div id="photo-frame-box" onclick="openPhotoPickerIfNeeded()"
+        class="max-w-[235px] mx-auto bg-white p-2.5 rounded-3xl border-3 border-pink-300 shadow-md mb-2 relative transition">
+        <div class="aspect-square w-full rounded-2xl overflow-hidden bg-pink-50 flex items-center justify-center relative">
+          <img id="couple-preview-img" src="nuestra-foto.jpg" alt="Sarita y yo"
+            class="hidden w-full h-full object-cover"
+            onload="onCouplePhotoLoaded(this)"
+            onerror="this.classList.add('hidden')" />
+          <div id="couple-preview-fallback" class="w-full h-full flex flex-col items-center justify-center p-3 bg-gradient-to-b from-pink-100 to-sky-100 cursor-pointer">
+            <div class="w-24 h-24" id="svg-kitty-friends"></div>
+            <span id="photo-upload-hint" class="text-[10px] font-extrabold text-pink-700 bg-white/90 px-2.5 py-0.5 rounded-full mt-1 shadow-sm">
+              📸 Toca para subir nuestra foto
+            </span>
+          </div>
+        </div>
+        <input id="couple-photo-input" type="file" accept="image/*" onchange="handleCouplePhotoUpload(event)" class="hidden" />
+        <span class="absolute -top-3 -right-3 text-2xl animate-bounce-soft">🎀</span>
+      </div>
+
+      <!-- Barra discreta para preparar y descargar el HTML final para GitHub -->
+      <div id="github-export-bar" class="flex flex-wrap items-center justify-center gap-2 mb-5">
+        <button onclick="document.getElementById('couple-photo-input').click()"
+          class="bg-white hover:bg-pink-50 text-pink-700 border border-pink-300 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-xs cursor-pointer">
+          🖼️ Cambiar foto
+        </button>
+        <button id="btn-export-github" onclick="exportStandaloneHtml()"
+          class="hidden bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-extrabold px-3.5 py-1 rounded-full shadow-sm cursor-pointer">
+          💾 Descargar HTML listo para GitHub
+        </button>
+      </div>
+
+      <!-- 3 Tarjetas de Retos con personajes oficiales -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+        <!-- Reto 1: Sopa de Letras (Hello Kitty) -->
+        <button id="card-game-1" onclick="openGame(1)"
+          class="bg-pink-50 hover:bg-pink-100 border-3 border-pink-300 rounded-3xl p-3.5 shadow-sm transition transform hover:-translate-y-1 flex flex-col items-center cursor-pointer relative">
+          <span id="badge-game-1" class="absolute top-2 right-2 text-sm">🎀</span>
+          <div class="w-14 h-14 mb-1" id="icon-hk-game1"></div>
+          <span class="font-cute text-base font-bold text-pink-900">1. Sopa Secreta</span>
+          <span class="text-[11px] font-bold text-pink-600">10 palabras bonitas</span>
+        </button>
+
+        <!-- Reto 2: Rompecabezas 3x3 (My Melody) -->
+        <button id="card-game-2" onclick="openGame(2)"
+          class="bg-rose-50 hover:bg-rose-100 border-3 border-rose-300 rounded-3xl p-3.5 shadow-sm transition transform hover:-translate-y-1 flex flex-col items-center cursor-pointer relative">
+          <span id="badge-game-2" class="absolute top-2 right-2 text-sm">🎀</span>
+          <div class="w-14 h-14 mb-1" id="icon-mymelody-game2"></div>
+          <span class="font-cute text-base font-bold text-rose-900">2. Puzzle Kawaii</span>
+          <span class="text-[11px] font-bold text-rose-600">Arma nuestra foto</span>
+        </button>
+
+        <!-- Reto 3: Trivia de Nosotros (Cinnamoroll) -->
+        <button id="card-game-3" onclick="openGame(3)"
+          class="bg-sky-50 hover:bg-sky-100 border-3 border-sky-300 rounded-3xl p-3.5 shadow-sm transition transform hover:-translate-y-1 flex flex-col items-center cursor-pointer relative">
+          <span id="badge-game-3" class="absolute top-2 right-2 text-sm">🎀</span>
+          <div class="w-14 h-14 mb-1" id="icon-cinna-game3"></div>
+          <span class="font-cute text-base font-bold text-sky-900">3. Mini Trivia</span>
+          <span class="text-[11px] font-bold text-sky-600">3 preguntas dulces</span>
+        </button>
+      </div>
+
+      <!-- Botón final -->
+      <button id="btn-open-surprise" onclick="openFinalSurprise()"
+        class="btn-hk-pink w-full py-3.5 rounded-full font-cute text-lg sm:text-xl font-bold opacity-55 cursor-not-allowed transition">
+        🔒 Completa los 3 retos para desbloquear tu sorpresa (0/3)
+      </button>
+      <p id="hub-lock-warning" class="h-4 text-xs font-extrabold text-rose-600 mt-1.5"></p>
+    </section>
+
+    <!-- =========================================================
+         RETO 1: SOPA DE LETRAS 12x12 (10 PALABRAS BONITAS)
+         ========================================================= -->
+    <section id="screen-game-1" class="hidden kawaii-card rounded-[2.2rem] p-4 sm:p-6 text-center animate-pop">
+      <div class="flex items-center justify-between mb-2">
+        <button onclick="backToHub()" class="bg-pink-100 text-pink-800 text-xs font-extrabold px-3 py-1.5 rounded-full cursor-pointer">
+          ← Volver
+        </button>
+        <span id="ws-progress" class="bg-sky-100 text-sky-800 text-xs font-extrabold px-3 py-1.5 rounded-full">
+          0 / 10 palabras
+        </span>
+      </div>
+
+      <h3 class="font-cute text-xl sm:text-2xl font-bold text-pink-900 mb-1">
+        🔍 Sopa de Letras de Hello Kitty
+      </h3>
+      <p class="text-xs text-gray-600 font-bold mb-2.5">
+        Encuentra las 10 palabras para desbloquear el mensaje secreto oculto 🔒
+      </p>
+
+      <!-- Barra de mensaje principal bloqueado hasta encontrar las 10 palabras -->
+      <div id="ws-secret-bar" class="flex flex-wrap items-center justify-center gap-1.5 bg-pink-50 border-2 border-pink-200 rounded-2xl p-2.5 mb-3"></div>
+
+      <!-- Cuadrícula 12x12 -->
+      <div id="ws-grid" class="word-grid grid grid-cols-12 gap-0.5 sm:gap-1 max-w-[400px] mx-auto bg-white p-2 rounded-2xl border-3 border-pink-300 shadow-inner mb-3"></div>
+
+      <!-- Lista de 10 palabras -->
+      <div id="ws-word-list" class="flex flex-wrap items-center justify-center gap-1.5 mb-3"></div>
+
+      <button onclick="giveWordHint()" class="text-xs font-extrabold text-pink-700 bg-pink-100 hover:bg-pink-200 px-4 py-1.5 rounded-full cursor-pointer">
+        💡 Dame una pista
+      </button>
+    </section>
+
+    <!-- =========================================================
+         RETO 2: ROMPECABEZAS DESLIZANTE 3x3 (MY MELODY)
+         ========================================================= -->
+    <section id="screen-game-2" class="hidden kawaii-card rounded-[2.2rem] p-4 sm:p-6 text-center animate-pop">
+      <div class="flex items-center justify-between mb-2">
+        <button onclick="backToHub()" class="bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1.5 rounded-full cursor-pointer">
+          ← Volver
+        </button>
+        <span id="puzzle-moves" class="bg-pink-100 text-pink-800 text-xs font-extrabold px-3 py-1.5 rounded-full">
+          Movimientos: 0
+        </span>
+      </div>
+
+      <h3 class="font-cute text-xl sm:text-2xl font-bold text-rose-900 mb-1">
+        🧩 Puzzle de My Melody
+      </h3>
+      <p class="text-xs text-gray-600 font-bold mb-2.5">
+        Toca una pieza junto al espacio vacío para armar la imagen
+      </p>
+
+      <!-- Botón directo dentro del puzzle para elegir foto de la galería -->
+      <div class="mb-3">
+        <button onclick="document.getElementById('puzzle-photo-input').click()"
+          class="bg-white hover:bg-pink-50 text-pink-700 border-2 border-pink-300 font-cute text-xs font-bold px-3.5 py-1.5 rounded-full shadow-xs cursor-pointer inline-flex items-center gap-1.5">
+          <span>📸</span>
+          <span id="puzzle-photo-btn-label">Elegir foto para el puzzle</span>
+        </button>
+        <input id="puzzle-photo-input" type="file" accept="image/*" onchange="handleCouplePhotoUpload(event)" class="hidden" />
+      </div>
+
+      <!-- Tablero 3x3 -->
+      <div id="puzzle-board" class="grid grid-cols-3 gap-1.5 max-w-[300px] sm:max-w-[330px] mx-auto bg-pink-100 p-2.5 rounded-3xl border-4 border-pink-300 shadow-inner mb-4"></div>
+
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="initPuzzle()" class="bg-rose-100 hover:bg-rose-200 text-rose-800 font-cute text-xs sm:text-sm font-bold px-4 py-2 rounded-full cursor-pointer">
+          🔀 Mezclar
+        </button>
+        <button onclick="autoSolvePuzzle()" class="bg-pink-100 hover:bg-pink-200 text-pink-800 font-cute text-xs sm:text-sm font-bold px-4 py-2 rounded-full cursor-pointer">
+          ✨ Ayuda mágica
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RETO 3: MINI TRIVIA KAWAII (CINNAMOROLL)
+         ========================================================= -->
+    <section id="screen-game-3" class="hidden kawaii-card rounded-[2.2rem] p-5 sm:p-7 text-center animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <button onclick="backToHub()" class="bg-sky-100 text-sky-800 text-xs font-extrabold px-3 py-1.5 rounded-full cursor-pointer">
+          ← Volver
+        </button>
+        <span id="trivia-counter" class="bg-pink-100 text-pink-800 text-xs font-extrabold px-3 py-1.5 rounded-full">
+          Pregunta 1 / 3
+        </span>
+      </div>
+
+      <div class="w-24 h-20 mx-auto mb-2 animate-bounce-soft" id="svg-kitty-trivia"></div>
+
+      <h3 id="trivia-question" class="font-cute text-xl sm:text-2xl font-bold text-pink-950 mb-4"></h3>
+
+      <div id="trivia-options" class="space-y-2.5 max-w-md mx-auto mb-3"></div>
+
+      <p id="trivia-feedback" class="h-5 text-xs font-extrabold text-pink-600"></p>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA FINAL: SORPRESA COMPLETA (MÚSICA + CARTA + CUPONES)
+         ========================================================= -->
+    <section id="screen-final" class="hidden kawaii-card rounded-[2.2rem] p-5 sm:p-7 text-center animate-pop relative">
+      <div class="flex items-center justify-between mb-2">
+        <button onclick="backToHub()" class="bg-pink-100 text-pink-800 text-xs font-extrabold px-3 py-1.5 rounded-full cursor-pointer">
+          ← Menú
+        </button>
+        <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1.5 rounded-full">
+          🎀 ¡Sorpresa desbloqueada!
+        </span>
+      </div>
+
+      <h2 class="font-cute text-2xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 mb-3 leading-tight">
+        Sarita te quiero demasiado 💖
+      </h2>
+
+      <!-- Reproductor Disco de Vinilo Kawaii (Yoko - Álvaro Díaz) -->
+      <div class="bg-gradient-to-r from-pink-100 via-rose-50 to-sky-100 border-3 border-pink-300 rounded-3xl p-3.5 mb-4 flex flex-col sm:flex-row items-center gap-3.5 shadow-sm">
+        <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+          <div id="vinyl-disc" class="w-full h-full rounded-full bg-gradient-to-tr from-zinc-900 via-pink-950 to-zinc-800 border-4 border-pink-300 shadow-lg flex items-center justify-center vinyl-spinning relative">
+            <div class="w-16 h-16 rounded-full border border-white/15 flex items-center justify-center">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 border-2 border-white flex items-center justify-center text-xs">
+                🎀
+              </div>
+            </div>
+          </div>
+          <span class="absolute -top-1 -right-1 text-lg animate-float">🎵</span>
+        </div>
+
+        <div class="flex-1 text-center sm:text-left">
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-pink-200 text-pink-900 px-2.5 py-0.5 rounded-full mb-1">
+            🎶 Canción dedicada para ti
+          </span>
+          <h3 class="font-cute text-lg font-bold text-pink-950">Yoko — Álvaro Díaz</h3>
+          <p class="text-xs font-bold text-rose-600 mb-2">"Quiero verte brillar por siempre..." ✨</p>
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <button id="btn-toggle-vinyl" onclick="toggleVinylPlay()"
+              class="btn-hk-pink px-3.5 py-1.5 rounded-full font-cute text-xs cursor-pointer">
+              ⏸ Pausar disco
+            </button>
+            <a href="https://www.youtube.com/watch?v=T89IqbAF9Ik" target="_blank" rel="noopener noreferrer"
+              class="bg-white hover:bg-pink-50 text-pink-700 border-2 border-pink-300 px-3 py-1 rounded-full font-cute text-xs font-bold">
+              ▶ Abrir en YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube Embed compacto -->
+      <div class="rounded-2xl overflow-hidden border-3 border-pink-300 shadow-inner bg-black aspect-video max-h-40 w-full mx-auto mb-4">
+        <iframe id="yoko-player" class="w-full h-full"
+          src=""
+          title="Álvaro Díaz - Yoko"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- Carta personal -->
+      <div class="letter-paper rounded-2xl border-2 border-pink-300 p-4 sm:p-5 text-left shadow-inner mb-5">
+        <p id="final-letter-text" class="text-sm sm:text-base font-bold text-pink-950"></p>
+        <div class="mt-4 pt-2 border-t border-dashed border-pink-300 flex items-center justify-between">
+          <span class="font-cute text-sm sm:text-base text-rose-600 font-bold">Con todo mi cariño, para ti 🎀</span>
+          <span class="text-2xl animate-bounce-soft">🐱💖</span>
+        </div>
+      </div>
+
+      <!-- Cupones VIP Canjeables (Toca para voltear y canjear) -->
+      <div class="mb-2">
+        <div class="inline-flex items-center gap-1.5 bg-pink-100 border border-pink-300 px-3.5 py-1 rounded-full mb-1.5">
+          <span>🎀</span>
+          <h3 class="font-cute text-base sm:text-lg font-bold text-pink-900">
+            Tus 5 Cupones Hello Kitty VIP
+          </h3>
+          <span>🎀</span>
+        </div>
+        <p class="text-xs text-gray-600 font-bold mb-3">
+          Toca cada boleto Sanrio para voltearlo y descubrir tu premio 📸
+        </p>
+
+        <div id="coupons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-2">
+          <!-- Se llenan con JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * ============================================================
+     * CONFIGURACIÓN DE LA EXPERIENCIA KAWAII PARA SARITA
+     * ============================================================
+     */
+    const CONFIG = {
+      passcode: "0806",
+      riddles: [
+        "\"Ni tu cumpleaños ni el mío caben en una vela... pero si le quitas el '20' al año en que llegamos al mundo y juntas las dos mitades en orden, Hello Kitty te abre la puerta.\" 🎀🔐",
+        "\"Pista #2: Imagina dos cédulas recién estrenadas: una dice 200_ y la otra 200_. Súmale 8 a la primera y 6 a la segunda... ¡ya casi lo tienes, detective!\" 🕵️‍♀️✨",
+        "\"Pista #3 (modo casi regalado): El primero empieza con cero y termina en ocho; el segundo empieza con cero y termina en seis. ¡Júntalos sin espacios!\" 🐱💡"
+      ],
+      mainPhraseWords: ["SARITA", "TE", "QUIERO", "DEMASIADO"],
+      words: [
+        "SARITA",
+        "TE",
+        "QUIERO",
+        "DEMASIADO",
+        "BONITAP",
+        "SONRISA",
+        "PRECIOSA",
+        "AFORTUNADO",
+        "CARIÑO",
+        "DULCE"
+      ],
+      youtubeEmbedUrl: "https://www.youtube.com/embed/T89IqbAF9Ik?autoplay=1&rel=0",
+      finalNote:
+        "Sarita, eres de mis personas más preciadas; por eso siempre busco hacerte sonreír, ya que tienes una sonrisa muy bonitap, además de unos ojos muy preciosos, y por eso siempre me quedo viéndote pensando en lo afortunado que soy de tenerte cerca y de tenerte en mi vida. Esto es un poco de lo mucho que te quiero y te aprecio. 💜✨",
+      trivia: [
+        {
+          question: "Seamos honestos... ¿qué pasa cada vez que nos quedamos mirándonos? 👀✨",
+          options: [
+            "Me quedo embobado con tus ojos y pensando lo afortunado que soy 💖",
+            "Hacemos competencia de quién parpadea primero",
+            "Se me olvida lo que iba a decir"
+          ],
+          correctIndex: 0
+        },
+        {
+          question: "Si Hello Kitty viera tu sonrisa cuando estás feliz, ¿qué diría sin dudarlo? 🎀",
+          options: [
+            "Que está pasable",
+            "Que tienes una sonrisa demasiado bonitap y contagiosa 🥰",
+            "Que mejor nos vamos a dormir"
+          ],
+          correctIndex: 1
+        },
+        {
+          question: "Entre mil planes posibles hoy, ¿cuál es el verdadero plan ganador? 🏆🍓",
+          options: [
+            "Quedarnos cada uno en su casa viendo el techo",
+            "Cualquier plan mientras sea contigo y te saque una sonrisa ✨",
+            "Ir a hacer fila en un banco"
+          ],
+          correctIndex: 1
+        }
+      ],
+      coupons: [
+        {
+          tag: "VALE #01 • HELLO KITTY",
+          character: "helloKitty",
+          emoji: "🍽️",
+          title: "Salir a comer lo que tú quieras",
+          desc: "Tú eliges el lugar, la comida y el antojo que tengas hoy 💖",
+          gradient: "from-pink-100 via-rose-50 to-pink-200",
+          border: "border-pink-400"
+        },
+        {
+          tag: "VALE #02 • CINNAMOROLL",
+          character: "cinnamoroll",
+          emoji: "🎬",
+          title: "Ver una serie o película todo el día",
+          desc: "Maratón completa contigo, snacks ricos y cero prisas 🍿☁️",
+          gradient: "from-sky-100 via-blue-50 to-indigo-100",
+          border: "border-sky-400"
+        },
+        {
+          tag: "VALE #03 • MY MELODY",
+          character: "myMelody",
+          emoji: "🍨",
+          title: "Ir a comer un postre",
+          desc: "Helado, crepa, pastel o lo más dulce que se te antoje 🍓🎀",
+          gradient: "from-rose-100 via-pink-50 to-amber-100",
+          border: "border-rose-400"
+        },
+        {
+          tag: "VALE #04 • KUROMI",
+          character: "kuromi",
+          emoji: "🌟",
+          title: "Algo que tú quieras",
+          desc: "El plan que tú propongas se hace realidad sin excusas 💜😈",
+          gradient: "from-purple-100 via-fuchsia-50 to-pink-100",
+          border: "border-purple-400"
+        },
+        {
+          tag: "COMODÍN DORADO • POMPOMPURIN",
+          character: "pompompurin",
+          emoji: "👑",
+          title: "Cupón válido para pedirme lo que quieras",
+          desc: "Sello oficial Sanrio VIP: ¡tú mandas y yo cumplo! 🍮💖",
+          gradient: "from-amber-200 via-yellow-50 to-pink-200",
+          border: "border-amber-500",
+          fullWidth: true
+        }
+      ]
+    };
+
+    // Estado global
+    let enteredCode = "";
+    let failedAttempts = 0;
+    let customPhotoDataUrl = null;
+    const completedGames = new Set();
+
+    // ============================================================
+    // 1. AUDIO KAWAII CON TONE.JS
+    // ============================================================
+    let synth = null;
+    function playKawaiiTone(notes = ["C5", "E5"], duration = "16n") {
+      try {
+        if (typeof Tone === "undefined") return;
+        if (!synth) {
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: "sine" },
+            envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.2 }
+          }).toDestination();
+          synth.volume.value = -10;
+        }
+        if (Tone.context.state !== "running") {
+          Tone.start();
+        }
+        const now = Tone.now();
+        notes.forEach((n, idx) => {
+          synth.triggerAttackRelease(n, duration, now + idx * 0.08);
+        });
+      } catch (e) {}
+    }
+
+    // ============================================================
+    // 2. PERSONAJES SANRIO (HELLO KITTY, MY MELODY Y CINNAMOROLL)
+    // ============================================================
+    const KAWAII_SVGS = {
+      helloKitty: `
+        <svg viewBox="0 0 140 120" class="w-full h-full">
+          <path d="M32 45 L26 16 L54 30 Z" fill="#ffffff" stroke="#3b1d2e" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M108 45 L114 16 L86 30 Z" fill="#ffffff" stroke="#3b1d2e" stroke-width="4" stroke-linejoin="round"/>
+          <ellipse cx="70" cy="66" rx="46" ry="36" fill="#ffffff" stroke="#3b1d2e" stroke-width="4"/>
+          <line x1="16" y1="58" x2="32" y2="61" stroke="#3b1d2e" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="14" y1="68" x2="31" y2="68" stroke="#3b1d2e" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="18" y1="78" x2="33" y2="75" stroke="#3b1d2e" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="124" y1="58" x2="108" y2="61" stroke="#3b1d2e" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="126" y1="68" x2="109" y2="68" stroke="#3b1d2e" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="122" y1="78" x2="107" y2="75" stroke="#3b1d2e" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="50" cy="66" rx="4.5" ry="6" fill="#23101b"/>
+          <ellipse cx="90" cy="66" rx="4.5" ry="6" fill="#23101b"/>
+          <ellipse cx="70" cy="73" rx="5.5" ry="4" fill="#facc15" stroke="#3b1d2e" stroke-width="2.5"/>
+          <g transform="translate(96, 28) rotate(18)">
+            <ellipse cx="-11" cy="0" rx="10" ry="8" fill="#ef4444" stroke="#3b1d2e" stroke-width="3"/>
+            <ellipse cx="11" cy="0" rx="10" ry="8" fill="#ef4444" stroke="#3b1d2e" stroke-width="3"/>
+            <circle cx="-6" cy="0" r="2.8" fill="#fca5a5" stroke="#3b1d2e" stroke-width="2"/>
+            <circle cx="6" cy="0" r="2.8" fill="#fca5a5" stroke="#3b1d2e" stroke-width="2"/>
+            <circle cx="0" cy="0" r="5.5" fill="#dc2626" stroke="#3b1d2e" stroke-width="3"/>
+          </g>
+        </svg>
+      `,
+      myMelody: `
+        <svg viewBox="0 0 140 130" class="w-full h-full">
+          <path d="M44 52 C36 20, 44 8, 54 10 C64 12, 62 34, 58 50 Z" fill="#ff85b3" stroke="#3b1d2e" stroke-width="3.8"/>
+          <path d="M84 48 C92 20, 108 16, 114 26 C120 36, 108 56, 94 60 Z" fill="#ff85b3" stroke="#3b1d2e" stroke-width="3.8"/>
+          <ellipse cx="70" cy="78" rx="42" ry="34" fill="#ff85b3" stroke="#3b1d2e" stroke-width="3.8"/>
+          <ellipse cx="70" cy="82" rx="30" ry="23" fill="#ffffff" stroke="#3b1d2e" stroke-width="3"/>
+          <ellipse cx="56" cy="80" rx="3.8" ry="5.5" fill="#23101b"/>
+          <ellipse cx="84" cy="80" rx="3.8" ry="5.5" fill="#23101b"/>
+          <ellipse cx="70" cy="85" rx="4" ry="3" fill="#facc15" stroke="#3b1d2e" stroke-width="2"/>
+          <path d="M66 91 Q70 95 74 91" stroke="#3b1d2e" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+          <circle cx="95" cy="46" r="8" fill="#ffffff" stroke="#3b1d2e" stroke-width="2.5"/>
+          <circle cx="95" cy="46" r="3" fill="#facc15"/>
+        </svg>
+      `,
+      cinnamoroll: `
+        <svg viewBox="0 0 160 120" class="w-full h-full">
+          <path d="M38 62 C12 58, 6 74, 16 84 C26 92, 42 80, 46 72 Z" fill="#ffffff" stroke="#38bdf8" stroke-width="3.8"/>
+          <path d="M122 62 C148 58, 154 74, 144 84 C134 92, 118 80, 114 72 Z" fill="#ffffff" stroke="#38bdf8" stroke-width="3.8"/>
+          <ellipse cx="80" cy="64" rx="40" ry="31" fill="#ffffff" stroke="#38bdf8" stroke-width="3.8"/>
+          <ellipse cx="62" cy="64" rx="4.5" ry="6.5" fill="#0284c7"/>
+          <ellipse cx="98" cy="64" rx="4.5" ry="6.5" fill="#0284c7"/>
+          <ellipse cx="53" cy="72" rx="6" ry="3.5" fill="#f9a8d4"/>
+          <ellipse cx="107" cy="72" rx="6" ry="3.5" fill="#f9a8d4"/>
+          <path d="M73 70 Q76.5 75 80 71 Q83.5 75 87 70" stroke="#0284c7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      `,
+      kuromi: `
+        <svg viewBox="0 0 140 130" class="w-full h-full">
+          <path d="M42 54 L24 14 L58 38 Z" fill="#27272a" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M98 54 L116 14 L82 38 Z" fill="#27272a" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="24" cy="14" r="6" fill="#f472b6" stroke="#18181b" stroke-width="2.5"/>
+          <circle cx="116" cy="14" r="6" fill="#f472b6" stroke="#18181b" stroke-width="2.5"/>
+          <ellipse cx="70" cy="76" rx="43" ry="35" fill="#27272a" stroke="#18181b" stroke-width="3.5"/>
+          <ellipse cx="70" cy="82" rx="32" ry="24" fill="#ffffff"/>
+          <circle cx="70" cy="54" r="7.5" fill="#f472b6"/>
+          <ellipse cx="55" cy="80" rx="4" ry="5.5" fill="#18181b"/>
+          <ellipse cx="85" cy="80" rx="4" ry="5.5" fill="#18181b"/>
+          <path d="M64 90 Q70 95 76 90" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      `,
+      pompompurin: `
+        <svg viewBox="0 0 150 120" class="w-full h-full">
+          <path d="M36 56 C16 64, 14 86, 26 90 C36 92, 44 76, 46 66 Z" fill="#fde047" stroke="#854d0e" stroke-width="3.5"/>
+          <path d="M114 56 C134 64, 136 86, 124 90 C114 92, 106 76, 104 66 Z" fill="#fde047" stroke="#854d0e" stroke-width="3.5"/>
+          <ellipse cx="75" cy="68" rx="44" ry="34" fill="#fde047" stroke="#854d0e" stroke-width="3.5"/>
+          <ellipse cx="75" cy="34" rx="22" ry="8" fill="#78350f" stroke="#451a03" stroke-width="3"/>
+          <rect x="72" y="22" width="6" height="7" rx="3" fill="#78350f"/>
+          <circle cx="58" cy="68" r="4" fill="#451a03"/>
+          <circle cx="92" cy="68" r="4" fill="#451a03"/>
+          <path d="M69 75 Q72 80 75 76 Q78 80 81 75" stroke="#451a03" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      `
+    };
+
+    // Inicializar SVGs y foto guardada si existe
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("svg-kitty-main").innerHTML = KAWAII_SVGS.helloKitty;
+      document.getElementById("svg-kitty-friends").innerHTML = KAWAII_SVGS.helloKitty;
+      document.getElementById("icon-hk-game1").innerHTML = KAWAII_SVGS.helloKitty;
+      document.getElementById("icon-mymelody-game2").innerHTML = KAWAII_SVGS.myMelody;
+      document.getElementById("icon-cinna-game3").innerHTML = KAWAII_SVGS.cinnamoroll;
+      document.getElementById("svg-kitty-trivia").innerHTML = KAWAII_SVGS.cinnamoroll;
+
+      const savedPhoto = document.body.getAttribute("data-saved-photo");
+      if (savedPhoto && savedPhoto.startsWith("data:image")) {
+        applyCustomPhoto(savedPhoto);
+      }
+    });
+
+    // Gestión de foto sin botones extra una vez cargada
+    function openPhotoPickerIfNeeded() {
+      if (!customPhotoDataUrl) {
+        document.getElementById("couple-photo-input").click();
+      }
+    }
+
+    function onCouplePhotoLoaded(imgEl) {
+      customPhotoDataUrl = imgEl.src;
+      imgEl.classList.remove("hidden");
+      document.getElementById("couple-preview-fallback").classList.add("hidden");
+      document.getElementById("photo-frame-box").classList.remove("cursor-pointer");
+    }
+
+    function applyCustomPhoto(dataUrl) {
+      customPhotoDataUrl = dataUrl;
+      const img = document.getElementById("couple-preview-img");
+      img.src = dataUrl;
+      img.classList.remove("hidden");
+      document.getElementById("couple-preview-fallback").classList.add("hidden");
+      document.getElementById("photo-frame-box").classList.remove("cursor-pointer");
+      const puzzleLabel = document.getElementById("puzzle-photo-btn-label");
+      if (puzzleLabel) puzzleLabel.textContent = "Cambiar foto del puzzle 🔄";
+      const exportBtn = document.getElementById("btn-export-github");
+      if (exportBtn) exportBtn.classList.remove("hidden");
+    }
+
+    function handleCouplePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        // Redimensionar ligeramente para que el HTML final para GitHub sea liviano y rápido
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          const maxSide = 900;
+          let { width, height } = tempImg;
+          if (width > maxSide || height > maxSide) {
+            if (width > height) {
+              height = Math.round((height * maxSide) / width);
+              width = maxSide;
+            } else {
+              width = Math.round((width * maxSide) / height);
+              height = maxSide;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext("2d").drawImage(tempImg, 0, 0, width, height);
+          const compressedUrl = canvas.toDataURL("image/jpeg", 0.85);
+          applyCustomPhoto(compressedUrl);
+          if (!document.getElementById("screen-game-2").classList.contains("hidden")) {
+            renderPuzzle();
+          }
+          playKawaiiTone(["C5", "E5", "G5"], "16n");
+        };
+        tempImg.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportStandaloneHtml() {
+      if (!customPhotoDataUrl) return;
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector("body").setAttribute("data-saved-photo", customPhotoDataUrl);
+
+      // Asegurar que la pantalla inicial al abrir en GitHub sea el candado
+      const lockSec = clone.querySelector("#screen-lock");
+      const hubSec = clone.querySelector("#screen-hub");
+      const g1 = clone.querySelector("#screen-game-1");
+      const g2 = clone.querySelector("#screen-game-2");
+      const g3 = clone.querySelector("#screen-game-3");
+      const fin = clone.querySelector("#screen-final");
+      if (lockSec) lockSec.classList.remove("hidden");
+      [hubSec, g1, g2, g3, fin].forEach((s) => s && s.classList.add("hidden"));
+
+      // Ocultar la barra de descarga en el archivo final que verá Sarita
+      const exportBar = clone.querySelector("#github-export-bar");
+      if (exportBar) exportBar.remove();
+
+      const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "index.html";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      playKawaiiTone(["C5", "E5", "G5", "C6"], "16n");
+    }
+
+    // ============================================================
+    // 3. PANTALLA DE CLAVE (0806)
+    // ============================================================
+    function pressDigit(digit) {
+      if (enteredCode.length >= 4) return;
+      playKawaiiTone(["E5"], "32n");
+      enteredCode += digit;
+      updateDots();
+      if (enteredCode.length === 4) {
+        setTimeout(checkPasscode, 180);
+      }
+    }
+
+    function clearDigit() {
+      playKawaiiTone(["C5"], "32n");
+      enteredCode = enteredCode.slice(0, -1);
+      updateDots();
+      const msg = document.getElementById("passcode-msg");
+      const hintIdx = failedAttempts % CONFIG.riddles.length;
+      msg.className = "text-xs font-bold text-pink-900 leading-relaxed mb-2";
+      msg.textContent = CONFIG.riddles[hintIdx];
+    }
+
+    function nextRiddleHint() {
+      playKawaiiTone(["E5", "G5"], "32n");
+      failedAttempts = (failedAttempts + 1) % CONFIG.riddles.length;
+      const msg = document.getElementById("passcode-msg");
+      const badge = document.getElementById("riddle-attempt-badge");
+      badge.textContent = `Pista ${failedAttempts + 1} / ${CONFIG.riddles.length}`;
+      msg.className = "text-xs font-bold text-pink-900 leading-relaxed mb-2";
+      msg.textContent = CONFIG.riddles[failedAttempts];
+    }
+
+    function updateDots() {
+      const boxes = document.querySelectorAll("#passcode-dots .dot-box");
+      boxes.forEach((box, idx) => {
+        if (idx < enteredCode.length) {
+          box.textContent = "🎀";
+          box.classList.add("bg-pink-200", "border-pink-500");
+        } else {
+          box.textContent = "";
+          box.classList.remove("bg-pink-200", "border-pink-500");
+        }
+      });
+    }
+
+    function checkPasscode() {
+      const dotsContainer = document.getElementById("passcode-dots");
+      const msg = document.getElementById("passcode-msg");
+      const badge = document.getElementById("riddle-attempt-badge");
+
+      if (enteredCode === CONFIG.passcode) {
+        playKawaiiTone(["C5", "E5", "G5", "C6"], "16n");
+        msg.textContent = "¡Descifraste el enigma, Sarita! 🎀💖";
+        msg.className = "text-xs font-extrabold text-emerald-700 leading-relaxed";
+        setTimeout(() => {
+          switchScreen("screen-lock", "screen-hub");
+        }, 380);
+      } else {
+        failedAttempts = (failedAttempts + 1) % CONFIG.riddles.length;
+        playKawaiiTone(["C4", "B3"], "16n");
+        dotsContainer.classList.remove("animate-shake");
+        void dotsContainer.offsetWidth;
+        dotsContainer.classList.add("animate-shake");
+        badge.textContent = `Pista ${failedAttempts + 1} / ${CONFIG.riddles.length}`;
+        msg.className = "text-xs font-extrabold text-rose-600 leading-relaxed mb-2";
+        msg.textContent = CONFIG.riddles[failedAttempts];
+        enteredCode = "";
+        setTimeout(updateDots, 350);
+      }
+    }
+
+    function switchScreen(hideId, showId) {
+      document.getElementById(hideId).classList.add("hidden");
+      document.getElementById(showId).classList.remove("hidden");
+    }
+
+    function backToHub() {
+      ["screen-game-1", "screen-game-2", "screen-game-3", "screen-final"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById("yoko-player").src = "";
+      document.getElementById("screen-hub").classList.remove("hidden");
+      updateHubProgress();
+    }
+
+    function updateHubProgress() {
+      const count = completedGames.size;
+      document.getElementById("hub-stars-badge").textContent = `⭐ ${count} / 3 completados`;
+
+      [1, 2, 3].forEach((num) => {
+        const badge = document.getElementById(`badge-game-${num}`);
+        badge.textContent = completedGames.has(num) ? "✅" : "🎀";
+      });
+
+      const btnFinal = document.getElementById("btn-open-surprise");
+      const warning = document.getElementById("hub-lock-warning");
+      if (warning) warning.textContent = "";
+
+      if (count >= 3) {
+        btnFinal.classList.remove("opacity-55", "cursor-not-allowed");
+        btnFinal.classList.add("cursor-pointer", "animate-bounce-soft");
+        btnFinal.textContent = "🎁 ¡Abrir mi Sorpresa Kawaii Ahora! 💖";
+      } else {
+        btnFinal.classList.add("opacity-55", "cursor-not-allowed");
+        btnFinal.classList.remove("cursor-pointer", "animate-bounce-soft");
+        btnFinal.textContent = `🔒 Completa los 3 retos para desbloquear (${count}/3)`;
+      }
+    }
+
+    function openGame(num) {
+      playKawaiiTone(["E5", "G5"], "16n");
+      document.getElementById("screen-hub").classList.add("hidden");
+      document.getElementById(`screen-game-${num}`).classList.remove("hidden");
+
+      if (num === 1) initWordSearch();
+      if (num === 2) initPuzzle();
+      if (num === 3) initTrivia();
+    }
+
+    // ============================================================
+    // 4. RETO 1: SOPA DE LETRAS 12x12 (10 PALABRAS BONITAS)
+    // ============================================================
+    const WS_SIZE = 12;
+    let wsGrid = [];
+    let wsPlaced = [];
+    let wsFound = new Set();
+    let wsSelecting = false;
+    let wsStart = null;
+    let wsCurrentPath = [];
+
+    function initWordSearch() {
+      wsFound.clear();
+      wsPlaced = [];
+      wsGrid = Array.from({ length: WS_SIZE }, () => Array(WS_SIZE).fill(""));
+
+      const sorted = [...CONFIG.words].sort((a, b) => b.length - a.length);
+      const dirs = [
+        [0, 1],
+        [1, 0],
+        [1, 1]
+      ];
+
+      sorted.forEach((word) => {
+        let placed = false;
+        let tries = 0;
+        while (!placed && tries < 250) {
+          tries++;
+          const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+          const maxR = dr === 0 ? WS_SIZE - 1 : WS_SIZE - word.length;
+          const maxC = dc === 0 ? WS_SIZE - 1 : WS_SIZE - word.length;
+          if (maxR < 0 || maxC < 0) continue;
+
+          const sr = Math.floor(Math.random() * (maxR + 1));
+          const sc = Math.floor(Math.random() * (maxC + 1));
+          let ok = true;
+          const coords = [];
+
+          for (let i = 0; i < word.length; i++) {
+            const r = sr + dr * i;
+            const c = sc + dc * i;
+            if (wsGrid[r][c] !== "" && wsGrid[r][c] !== word[i]) {
+              ok = false;
+              break;
+            }
+            coords.push({ r, c });
+          }
+
+          if (ok) {
+            coords.forEach(({ r, c }, idx) => (wsGrid[r][c] = word[idx]));
+            wsPlaced.push({
+              word,
+              coords,
+              colorClass: `found-${CONFIG.words.indexOf(word) % 5}`
+            });
+            placed = true;
+          }
+        }
+      });
+
+      const abc = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+      for (let r = 0; r < WS_SIZE; r++) {
+        for (let c = 0; c < WS_SIZE; c++) {
+          if (wsGrid[r][c] === "") {
+            wsGrid[r][c] = abc[Math.floor(Math.random() * abc.length)];
+          }
+        }
+      }
+
+      renderWordSearchUI();
+    }
+
+    function renderWordSearchUI() {
+      const bar = document.getElementById("ws-secret-bar");
+      bar.innerHTML = "";
+      const allFound = wsFound.size === CONFIG.words.length;
+
+      if (allFound) {
+        CONFIG.mainPhraseWords.forEach((w) => {
+          const span = document.createElement("span");
+          span.className = "font-cute text-xs sm:text-sm font-bold bg-pink-500 text-white px-2.5 py-0.5 rounded-xl animate-pop shadow-xs";
+          span.textContent = w;
+          bar.appendChild(span);
+        });
+      } else {
+        const lockNote = document.createElement("span");
+        lockNote.className = "font-cute text-xs sm:text-sm font-bold text-pink-700 flex items-center gap-1.5";
+        lockNote.textContent = `🔒 Mensaje secreto bloqueado (${wsFound.size}/${CONFIG.words.length} palabras encontradas)`;
+        bar.appendChild(lockNote);
+      }
+
+      const list = document.getElementById("ws-word-list");
+      list.innerHTML = "";
+      CONFIG.words.forEach((w) => {
+        const done = wsFound.has(w);
+        const badge = document.createElement("span");
+        badge.className = done
+          ? "text-[11px] font-extrabold line-through bg-emerald-100 text-emerald-700 border border-emerald-300 px-2.5 py-0.5 rounded-full"
+          : "text-[11px] font-extrabold bg-white text-pink-900 border border-pink-200 px-2.5 py-0.5 rounded-full";
+        badge.textContent = done ? `✓ ${w}` : w;
+        list.appendChild(badge);
+      });
+
+      document.getElementById("ws-progress").textContent = `${wsFound.size} / ${CONFIG.words.length} palabras`;
+
+      const gridEl = document.getElementById("ws-grid");
+      gridEl.innerHTML = "";
+      for (let r = 0; r < WS_SIZE; r++) {
+        for (let c = 0; c < WS_SIZE; c++) {
+          const cell = document.createElement("div");
+          cell.className = "grid-cell text-xs sm:text-sm";
+          cell.textContent = wsGrid[r][c];
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+
+          wsPlaced.forEach((p) => {
+            if (wsFound.has(p.word) && p.coords.some((pt) => pt.r === r && pt.c === c)) {
+              cell.classList.add(p.colorClass);
+            }
+          });
+
+          cell.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            wsSelecting = true;
+            wsStart = { r, c };
+            wsCurrentPath = [{ r, c }];
+            highlightWsSelection();
+          });
+          gridEl.appendChild(cell);
+        }
+      }
+
+      gridEl.onpointermove = (e) => {
+        if (!wsSelecting || !wsStart) return;
+        const target = document.elementFromPoint(e.clientX, e.clientY);
+        if (!target || !target.classList.contains("grid-cell")) return;
+        const er = parseInt(target.dataset.r, 10);
+        const ec = parseInt(target.dataset.c, 10);
+        const dr = er - wsStart.r;
+        const dc = ec - wsStart.c;
+        if (dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc)) {
+          const steps = Math.max(Math.abs(dr), Math.abs(dc));
+          const sr = steps === 0 ? 0 : dr / steps;
+          const sc = steps === 0 ? 0 : dc / steps;
+          wsCurrentPath = [];
+          for (let i = 0; i <= steps; i++) {
+            wsCurrentPath.push({ r: wsStart.r + sr * i, c: wsStart.c + sc * i });
+          }
+          highlightWsSelection();
+        }
+      };
+
+      window.onpointerup = () => {
+        if (!wsSelecting) return;
+        wsSelecting = false;
+        const str = wsCurrentPath.map(({ r, c }) => wsGrid[r][c]).join("");
+        const rev = str.split("").reverse().join("");
+        const hit = wsPlaced.find((p) => !wsFound.has(p.word) && (p.word === str || p.word === rev));
+        if (hit) {
+          wsFound.add(hit.word);
+          playKawaiiTone(["E5", "G5", "B5"], "16n");
+          renderWordSearchUI();
+          if (wsFound.size === CONFIG.words.length) {
+            completedGames.add(1);
+            playKawaiiTone(["C5", "E5", "G5", "B5", "C6"], "16n");
+            launchKawaiiConfetti();
+            setTimeout(backToHub, 2200);
+          }
+        } else {
+          document.querySelectorAll(".grid-cell").forEach((el) => el.classList.remove("selecting"));
+        }
+        wsCurrentPath = [];
+        wsStart = null;
+      };
+    }
+
+    function highlightWsSelection() {
+      document.querySelectorAll(".grid-cell").forEach((el) => el.classList.remove("selecting"));
+      wsCurrentPath.forEach(({ r, c }) => {
+        const el = document.querySelector(`.grid-cell[data-r="${r}"][data-c="${c}"]`);
+        if (el) el.classList.add("selecting");
+      });
+    }
+
+    function giveWordHint() {
+      const rem = wsPlaced.find((p) => !wsFound.has(p.word));
+      if (!rem) return;
+      const { r, c } = rem.coords[0];
+      const el = document.querySelector(`.grid-cell[data-r="${r}"][data-c="${c}"]`);
+      if (el) {
+        el.classList.add("selecting");
+        setTimeout(() => el.classList.remove("selecting"), 950);
+      }
+    }
+
+    // ============================================================
+    // 5. RETO 2: ROMPECABEZAS 3x3 SENCILLO (MY MELODY)
+    // ============================================================
+    let puzzleTiles = [];
+    let puzzleMoveCount = 0;
+
+    function initPuzzle() {
+      puzzleMoveCount = 0;
+      puzzleTiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+      // Mezcla sencilla: solo 6 movimientos válidos para que sea entretenido y fácil de armar
+      let lastEmpty = -1;
+      for (let step = 0; step < 6; step++) {
+        const emptyIdx = puzzleTiles.indexOf(8);
+        const neighbors = getPuzzleNeighbors(emptyIdx).filter((n) => n !== lastEmpty);
+        const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
+        lastEmpty = emptyIdx;
+        [puzzleTiles[emptyIdx], puzzleTiles[pick]] = [puzzleTiles[pick], puzzleTiles[emptyIdx]];
+      }
+
+      renderPuzzle();
+    }
+
+    function getPuzzleNeighbors(idx) {
+      const r = Math.floor(idx / 3);
+      const c = idx % 3;
+      const list = [];
+      if (r > 0) list.push(idx - 3);
+      if (r < 2) list.push(idx + 3);
+      if (c > 0) list.push(idx - 1);
+      if (c < 2) list.push(idx + 1);
+      return list;
+    }
+
+    function getPuzzleImageSource() {
+      if (customPhotoDataUrl) return customPhotoDataUrl;
+      // Ilustración kawaii generada por defecto si no se ha subido foto
+      const svg = encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffd6e7"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="300" fill="url(#bg)"/>
+          <circle cx="150" cy="155" r="78" fill="#ffffff" stroke="#3b1d2e" stroke-width="6"/>
+          <path d="M90 105 L80 55 L125 82 Z" fill="#ffffff" stroke="#3b1d2e" stroke-width="6"/>
+          <path d="M210 105 L220 55 L175 82 Z" fill="#ffffff" stroke="#3b1d2e" stroke-width="6"/>
+          <ellipse cx="122" cy="155" rx="7" ry="10" fill="#23101b"/>
+          <ellipse cx="178" cy="155" rx="7" ry="10" fill="#23101b"/>
+          <ellipse cx="150" cy="168" rx="9" ry="6" fill="#facc15" stroke="#3b1d2e" stroke-width="4"/>
+          <circle cx="195" cy="88" r="18" fill="#ef4444" stroke="#3b1d2e" stroke-width="5"/>
+          <text x="150" y="268" font-family="sans-serif" font-size="22" font-weight="bold" fill="#9d174d" text-anchor="middle">Sarita &amp; Yo 💖</text>
+        </svg>
+      `);
+      return `data:image/svg+xml;utf8,${svg}`;
+    }
+
+    function renderPuzzle() {
+      document.getElementById("puzzle-moves").textContent = `Movimientos: ${puzzleMoveCount}`;
+      const board = document.getElementById("puzzle-board");
+      board.innerHTML = "";
+      const imgUrl = getPuzzleImageSource();
+
+      puzzleTiles.forEach((tileVal, idx) => {
+        const div = document.createElement("div");
+        if (tileVal === 8) {
+          div.className = "aspect-square rounded-xl bg-pink-200/60 border-2 border-dashed border-pink-300";
+        } else {
+          div.className = "puzzle-tile relative overflow-hidden";
+          const origR = Math.floor(tileVal / 3);
+          const origC = tileVal % 3;
+          div.style.backgroundImage = `url("${imgUrl}")`;
+          div.style.backgroundSize = "300% 300%";
+          div.style.backgroundPosition = `${origC * 50}% ${origR * 50}%`;
+          div.innerHTML = `<span class="absolute top-1 left-1.5 text-[10px] font-extrabold bg-white/80 text-pink-800 px-1.5 rounded-full">${tileVal + 1}</span>`;
+          div.onclick = () => movePuzzleTile(idx);
+        }
+        board.appendChild(div);
+      });
+    }
+
+    function movePuzzleTile(idx) {
+      const emptyIdx = puzzleTiles.indexOf(8);
+      if (!getPuzzleNeighbors(emptyIdx).includes(idx)) return;
+
+      playKawaiiTone(["G5"], "32n");
+      [puzzleTiles[emptyIdx], puzzleTiles[idx]] = [puzzleTiles[idx], puzzleTiles[emptyIdx]];
+      puzzleMoveCount++;
+      renderPuzzle();
+
+      if (puzzleTiles.every((val, i) => val === i)) {
+        completedGames.add(2);
+        playKawaiiTone(["C5", "E5", "G5", "C6"], "16n");
+        launchKawaiiConfetti();
+        setTimeout(backToHub, 850);
+      }
+    }
+
+    function autoSolvePuzzle() {
+      puzzleTiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      renderPuzzle();
+      completedGames.add(2);
+      playKawaiiTone(["C5", "E5", "G5", "C6"], "16n");
+      launchKawaiiConfetti();
+      setTimeout(backToHub, 850);
+    }
+
+    // ============================================================
+    // 6. RETO 3: MINI TRIVIA CINNAMOROLL (3 PREGUNTAS)
+    // ============================================================
+    let triviaIndex = 0;
+
+    function initTrivia() {
+      triviaIndex = 0;
+      renderTriviaQuestion();
+    }
+
+    function renderTriviaQuestion() {
+      const total = CONFIG.trivia.length;
+      const item = CONFIG.trivia[triviaIndex];
+      document.getElementById("trivia-counter").textContent = `Pregunta ${triviaIndex + 1} / ${total}`;
+      document.getElementById("trivia-question").textContent = item.question;
+      document.getElementById("trivia-feedback").textContent = "";
+
+      const optsBox = document.getElementById("trivia-options");
+      optsBox.innerHTML = "";
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className =
+          "w-full bg-white hover:bg-sky-50 border-2 border-sky-300 text-sky-950 font-cute text-base font-bold py-3 px-4 rounded-2xl shadow-sm transition active:scale-95 cursor-pointer";
+        btn.textContent = optText;
+        btn.onclick = () => checkTriviaAnswer(idx);
+        optsBox.appendChild(btn);
+      });
+    }
+
+    function checkTriviaAnswer(selectedIdx) {
+      const item = CONFIG.trivia[triviaIndex];
+      const feedback = document.getElementById("trivia-feedback");
+
+      if (selectedIdx === item.correctIndex) {
+        playKawaiiTone(["E5", "A5"], "16n");
+        feedback.textContent = "¡Siii, respuesta correcta! 💖✨";
+        feedback.className = "h-5 text-xs font-extrabold text-emerald-600";
+
+        setTimeout(() => {
+          triviaIndex++;
+          if (triviaIndex < CONFIG.trivia.length) {
+            renderTriviaQuestion();
+          } else {
+            completedGames.add(3);
+            launchKawaiiConfetti();
+            backToHub();
+          }
+        }, 650);
+      } else {
+        playKawaiiTone(["C4", "B3"], "16n");
+        feedback.textContent = "Mmm... ¡piénsalo otra vez, Sarita! 🙈🎀";
+        feedback.className = "h-5 text-xs font-extrabold text-rose-600";
+      }
+    }
+
+    // ============================================================
+    // 7. PANTALLA FINAL: CARTA, DISCO GIRANDO Y CUPONES VIP DE COLECCIÓN
+    // ============================================================
+    let isVinylSpinning = true;
+
+    function openFinalSurprise() {
+      if (completedGames.size < 3) {
+        playKawaiiTone(["C4", "B3"], "16n");
+        const btnFinal = document.getElementById("btn-open-surprise");
+        const warning = document.getElementById("hub-lock-warning");
+        const faltan = 3 - completedGames.size;
+        btnFinal.classList.remove("animate-shake");
+        void btnFinal.offsetWidth;
+        btnFinal.classList.add("animate-shake");
+        if (warning) {
+          warning.textContent = `🎀 ¡Primero completa ${faltan === 1 ? "el reto que falta" : `los ${faltan} retos que faltan`}, Sarita!`;
+        }
+        return;
+      }
+
+      playKawaiiTone(["C5", "E5", "G5", "B5", "C6"], "16n");
+      document.getElementById("screen-hub").classList.add("hidden");
+      document.getElementById("screen-final").classList.remove("hidden");
+
+      document.getElementById("final-letter-text").textContent = CONFIG.finalNote;
+      document.getElementById("yoko-player").src = CONFIG.youtubeEmbedUrl;
+      isVinylSpinning = true;
+      document.getElementById("vinyl-disc").classList.remove("vinyl-paused");
+      document.getElementById("btn-toggle-vinyl").textContent = "⏸ Pausar disco";
+
+      renderCoupons();
+      launchKawaiiConfetti();
+    }
+
+    function renderCoupons() {
+      const grid = document.getElementById("coupons-grid");
+      grid.innerHTML = "";
+
+      CONFIG.coupons.forEach((c) => {
+        const card = document.createElement("div");
+        card.className = `coupon-card ${c.fullWidth ? "sm:col-span-2" : ""}`;
+        card.onclick = () => {
+          card.classList.toggle("flipped");
+          playKawaiiTone(["G5", "C6"], "32n");
+        };
+
+        const charSvg = KAWAII_SVGS[c.character] || KAWAII_SVGS.helloKitty;
+
+        card.innerHTML = `
+          <div class="coupon-inner">
+            <!-- Frente del boleto Sanrio (cerrado inicialmente) -->
+            <div class="coupon-front bg-gradient-to-br ${c.gradient} border-3 ${c.border} shadow-md relative">
+              <div class="w-full h-full border-2 border-dashed border-pink-400/80 rounded-2xl flex flex-col items-center justify-center p-2.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/95 text-pink-800 px-2.5 py-0.5 rounded-full mb-1 shadow-xs">
+                  ${c.tag}
+                </span>
+                <div class="w-12 h-11 my-0.5 sticker">
+                  ${charSvg}
+                </div>
+                <span class="font-cute text-sm font-bold text-pink-950 leading-tight">
+                  Toca para descubrir 🎀
+                </span>
+              </div>
+            </div>
+
+            <!-- Reverso descubierto con personaje Sanrio -->
+            <div class="coupon-back bg-white border-3 ${c.border} shadow-lg relative">
+              <div class="w-full h-full bg-gradient-to-b from-white to-pink-50/90 border-2 border-dashed border-pink-300 rounded-2xl flex flex-col items-center justify-center px-3 py-2">
+                <div class="flex items-center justify-center gap-2 mb-1">
+                  <div class="w-8 h-8 shrink-0">${charSvg}</div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider bg-pink-500 text-white px-2.5 py-0.5 rounded-full">
+                    ${c.emoji} Válido por 1 vez
+                  </span>
+                </div>
+                <h4 class="font-cute text-sm sm:text-base font-bold text-pink-950 leading-tight mb-1">
+                  ${c.title}
+                </h4>
+                <p class="text-[11px] font-bold text-gray-600 leading-snug">
+                  ${c.desc}
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleVinylPlay() {
+      const disc = document.getElementById("vinyl-disc");
+      const btn = document.getElementById("btn-toggle-vinyl");
+      const iframe = document.getElementById("yoko-player");
+
+      if (isVinylSpinning) {
+        disc.classList.add("vinyl-paused");
+        btn.textContent = "▶ Girar disco";
+        iframe.src = "";
+        isVinylSpinning = false;
+      } else {
+        disc.classList.remove("vinyl-paused");
+        btn.textContent = "⏸ Pausar disco";
+        iframe.src = CONFIG.youtubeEmbedUrl;
+        isVinylSpinning = true;
+      }
+    }
+
+    function launchKawaiiConfetti() {
+      const items = ["🎀", "💖", "🍓", "✨", "🐱", "🌸"];
+      for (let i = 0; i < 26; i++) {
+        setTimeout(() => {
+          const el = document.createElement("span");
+          el.className = "confetti-piece";
+          el.textContent = items[Math.floor(Math.random() * items.length)];
+          el.style.left = Math.random() * 94 + "vw";
+          el.style.animationDuration = 2.3 + Math.random() * 1.5 + "s";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3900);
+        }, i * 75);
+      }
+    }
+  </script>
+</body>
+</html>
